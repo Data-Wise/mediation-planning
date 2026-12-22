@@ -40,7 +40,7 @@ probmed      RMediation      medrobust      (future packages)      |
 
 | medfit | probmed | RMediation | medrobust | medsim | Status |
 |--------|---------|------------|-----------|--------|--------|
-| 0.1.x  | 0.2.x   | 1.5.x      | 0.2.x     | 0.1.x  | Development (current) |
+| 0.1.x  | 0.2.x   | 1.5.x      | 0.2.x     | 0.1.x  | Development (2025, historical) |
 | 0.2.x  | 0.3.x   | 1.6.x      | 0.3.x     | 0.2.x  | Planned: lmer support |
 | 0.7.x  | 0.3.x   | 1.7.x      | 0.4.x     | 0.5.x  | Released 2026-10-10 (GitHub) |
 | 0.8.x  | 0.3.x   | 1.7.x      | 0.4.x     | 0.5.x  | Released 2026-10-11 (GitHub; r-universe verified 2026-10-12) |
@@ -276,12 +276,20 @@ Links to:
 | MediationData | medfit | a_path, b_path, c_prime, estimates, vcov |
 | BootstrapResult | medfit | estimate, ci_lower, ci_upper, boot_estimates, method |
 
-### Experimental (May Change)
+### Shipped and experimental classes
+
+Current medfit state (2026-12-21): CRAN 0.21.3 (2026-11-28); GitHub 0.24.2 (2026-12-18, later releases GitHub only, CRAN on hold); 0.25.0 in preparation.
 
 | Class | Package | Notes |
 |-------|---------|-------|
-| SerialMediationData | medfit | Stable in v0.2.0+ |
-| InteractionMediationData | medfit | Planned post-MVP |
+| SerialMediationData | medfit | Shipped; stable since v0.2.0 |
+| InteractionMediationData | medfit | Shipped (X × M four-way decomposition) |
+| ParallelMediationData | medfit | Shipped |
+| JointMediationData | medfit | Shipped (several mediators with X × M products) |
+| ClusterMediationData | medfit | Shipped (cluster-level treatment, lmer engine) |
+| SEMFit | medfit | Shipped (fit from the sem engine) |
+| TwoLevelMediationData | medfit | Shipped, experimental API (two-level 1-1-1) |
+| TwoLevelParallelMediationData | medfit | Shipped, experimental API (two-level parallel mediators) |
 
 ---
 
@@ -314,8 +322,11 @@ See [MONTHLY-CHECKLIST.md](MONTHLY-CHECKLIST.md) for recurring tasks (in same fo
 
 ### What medfit provides
 
-**Classes:** `MediationData`, `SerialMediationData`, `BootstrapResult`,
-`Decomposition` (planned).
+**Classes (current, 0.24.2):** `MediationData`, `InteractionMediationData`,
+`SerialMediationData`, `ParallelMediationData`, `JointMediationData`,
+`ClusterMediationData`, `TwoLevelMediationData`, `TwoLevelParallelMediationData`,
+`SEMFit`, `BootstrapResult`. The 2025 design below (`Decomposition`,
+`estimate_mediation()`) is the historical plan, not the shipped API.
 
 **Functions (MVP):** `fit_mediation()`, `extract_mediation()` (lm/glm + lavaan),
 `bootstrap_mediation()`.
@@ -353,4 +364,4 @@ See [MONTHLY-CHECKLIST.md](MONTHLY-CHECKLIST.md) for recurring tasks (in same fo
 
 ---
 
-*Last Updated: 2026-06-10 (merged medfit/planning/ECOSYSTEM.md; live versions now via `/rforge:status`)*
+*Last Updated: 2026-12-21 (medfit classes and state brought to 0.24.2; merged medfit/planning/ECOSYSTEM.md 2026-06-10; live versions now via `/rforge:status`)*
