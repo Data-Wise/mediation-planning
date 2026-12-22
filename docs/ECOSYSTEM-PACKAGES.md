@@ -1,6 +1,6 @@
 # Mediationverse Package Ecosystem
 
-**Last Updated:** 2025-12-17
+**Last Updated:** 2026-12-21 (medfit row and section; other packages unchanged since 2025-12-17)
 
 This document provides a comprehensive summary of all packages in the mediationverse ecosystem.
 
@@ -10,7 +10,7 @@ This document provides a comprehensive summary of all packages in the mediationv
 
 | Package | Version | Status | Primary Function |
 |---------|---------|--------|------------------|
-| **medfit** | 0.3.1 | Active (CRAN: 0.2.1) | Foundation - model fitting & extraction |
+| **medfit** | 0.24.2 (GitHub; 0.25.0 in prep) | Active (CRAN: 0.21.3) | Foundation - model fitting & extraction |
 | **probmed** | 0.0.0.9000 | Active | P_med probabilistic effect size |
 | **RMediation** | 1.5.0 | Stable (CRAN) | CI methods (DOP, MBCO, MC) |
 | **medrobust** | 0.4.0 | Active | Sensitivity analysis & bounds |
@@ -25,9 +25,17 @@ This document provides a comprehensive summary of all packages in the mediationv
 
 **Purpose:** Core infrastructure for mediation model fitting and extraction.
 
+**State (2026-12-21):** CRAN 0.21.3 (2026-11-28); GitHub release 0.24.2 (2026-12-18), later releases GitHub only (CRAN on hold); 0.25.0 in preparation (adds `AIC()`/`BIC()` and `anova()` for native two-level fits behind same-data checks).
+
 **S7 Classes:**
 - `MediationData` - Simple mediation (X → M → Y)
+- `InteractionMediationData` - X × M interaction, four-way decomposition
 - `SerialMediationData` - Serial chains (X → M1 → M2 → ... → Y)
+- `ParallelMediationData` - Parallel mediators (X → M_j → Y)
+- `JointMediationData` - Several mediators with X × M products
+- `ClusterMediationData` - Cluster-level treatment (2-1-1)
+- `TwoLevelMediationData`, `TwoLevelParallelMediationData` - Two-level fits (experimental)
+- `SEMFit` - Fit from the sem engine
 - `BootstrapResult` - Standardized bootstrap output
 
 **Key Functions:**
@@ -39,7 +47,7 @@ This document provides a comprehensive summary of all packages in the mediationv
 
 **Methods:** print(), summary(), show() for all classes
 
-**Engines:** GLM (complete), lmer (planned), brms (planned)
+**Engines:** `glm`; `lmer` (cluster-level treatment); `regmedint`; `sem` (medfit's own ML SEM: latent mediators, linear and nonlinear constraints, estimators MLR, MLF, MLM, MLMV and MLMVS, `mbco_sem()`, `anova()`). Native two-level fits through `fit_sem(cluster = )` (experimental) with cluster-robust SEs. Bounded FIML (numerically verified, not statistically admitted).
 
 ---
 
