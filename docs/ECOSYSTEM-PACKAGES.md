@@ -10,7 +10,7 @@ This document provides a comprehensive summary of all packages in the mediationv
 
 | Package | Version | Status | Primary Function |
 |---------|---------|--------|------------------|
-| **medfit** | 0.24.2 (GitHub; 0.25.0 in prep) | Active (CRAN: 0.21.3) | Foundation - model fitting & extraction |
+| **medfit** | 0.26.0 (GitHub) | Active (CRAN: 0.21.3) | Foundation - model fitting & extraction |
 | **probmed** | 0.0.0.9000 | Active | P_med probabilistic effect size |
 | **RMediation** | 1.5.0 | Stable (CRAN) | CI methods (DOP, MBCO, MC) |
 | **medrobust** | 0.4.0 | Active | Sensitivity analysis & bounds |
