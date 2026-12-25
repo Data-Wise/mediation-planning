@@ -44,9 +44,12 @@ probmed      RMediation      medrobust      (future packages)      |
 | 0.2.x  | 0.3.x   | 1.6.x      | 0.3.x     | 0.2.x  | Planned: lmer support |
 | 0.7.x  | 0.3.x   | 1.7.x      | 0.4.x     | 0.5.x  | Released 2026-10-10 (GitHub) |
 | 0.8.x  | 0.3.x   | 1.7.x      | 0.4.x     | 0.5.x  | Released 2026-10-11 (GitHub; r-universe verified 2026-10-12) |
+| 0.26.x | 0.7.x   | 1.11.x     | 0.4.x     | 0.7.x  | Released 2026-12-24 (GitHub) |
 | 1.0.x  | 1.0.x   | 2.0.x      | 1.0.x     | 1.0.x  | Stable release target |
 
 The 0.8.x row retains the 0.7.x dependent version ranges as compatibility intent. [medfit 0.8.0](https://github.com/Data-Wise/medfit/releases/tag/v0.8.0) adds nonlinear native SEM constraints, `mbco_sem(paths = )`, and `SEMFit` methods. Release checks recorded in medfit `.STATUS` passed for probmed and RMediation; mediationverse had 36 passing tests. missingmed was not run for this release because the check environment needed lavaan >= 0.7-3. medfit 0.8.0 is GitHub/r-universe only: CRAN remains at 0.3.2, so RMediation CRAN release work that requires newer medfit features remains blocked. See medfit `planning/specs/GRILL-0.8.0-release-2026-10-11.md` (R1) and `.STATUS` (`release_0.8.0`).
+
+The 0.26.x row lists the dependents' current releases; the versions between 0.8.x and 0.26.x have no row. [medfit 0.26.0](https://github.com/Data-Wise/medfit/releases/tag/v0.26.0) changes no class property that a dependent reads (medfit's `test-dependents-contract.R` passes). probmed 0.7.3 was run against the 0.26.0 code for medfit's comparison article. The test suites of the dependents were not run for this release.
 
 ### Current Versions — generated, not hand-maintained
 
@@ -278,7 +281,7 @@ Links to:
 
 ### Shipped and experimental classes
 
-Current medfit state (2026-12-21): CRAN 0.21.3 (2026-11-28); GitHub 0.24.2 (2026-12-18, later releases GitHub only, CRAN on hold); 0.25.0 in preparation.
+Current medfit state (2026-12-24): CRAN 0.21.3 (2026-11-28); GitHub 0.26.0 (2026-12-24; releases after 0.21.3 are GitHub only, CRAN on hold).
 
 | Class | Package | Notes |
 |-------|---------|-------|
@@ -364,4 +367,4 @@ See [MONTHLY-CHECKLIST.md](MONTHLY-CHECKLIST.md) for recurring tasks (in same fo
 
 ---
 
-*Last Updated: 2026-12-21 (medfit classes and state brought to 0.24.2; merged medfit/planning/ECOSYSTEM.md 2026-06-10; live versions now via `/rforge:status`)*
+*Last Updated: 2026-12-24 (medfit state brought to 0.26.0; merged medfit/planning/ECOSYSTEM.md 2026-06-10; live versions now via `/rforge:status`)*
