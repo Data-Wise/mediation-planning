@@ -1,6 +1,6 @@
 # mediationverse Development Roadmap
 
-> **Last Updated**: 2026-11-17 (direction and gates; version and CRAN numbers live in `ECOSYSTEM-MANIFEST.yaml`)
+> **Last Updated**: 2026-12-16 (direction and gates; version and CRAN numbers live in `ECOSYSTEM-MANIFEST.yaml`)
 > **Status**: Integration complete; CRAN cascade gated (see Milestone gates)
 >
 > **Refreshed 2026-11-17.** Direction, gates and the next-release candidates below are current. Phase 1 keeps its original text as history, and Phases 2 to 4 are replaced by milestone gates; version numbers and CRAN state are intentionally not repeated here, so read them from [`ECOSYSTEM-MANIFEST.yaml`](../ECOSYSTEM-MANIFEST.yaml) and each package's `.STATUS`.
@@ -83,8 +83,11 @@ chain of dependencies, not a schedule. Dates are deliberately omitted.
 
 ### Milestone gates (CRAN cascade, in order)
 
-1. **probmed submits.** Needs its Remotes dropped, a version bump and a submission; currently on hold after the
-   Phase 7 I6 gate failed 2026-10-19 (see probmed `.STATUS`).
+1. **probmed submits.** Its `Remotes:` are dropped (medfit is on CRAN) and the core plus the restored sensitivity tools,
+   parallel mediation and `multilevel_designs` ship as a GitHub and r-universe release (ADR-003 and ADR-004). A CRAN
+   submission still needs a release candidate built from reviewed `main` and the author's go-ahead at each step; it is not
+   authorized, and the Phase 7 I6 and boundary-diagnostic holds are not cleared (see probmed `.STATUS` and
+   `tasks/plan-cran-production.md`).
 2. **medrobust hold lifts.** CRAN-ready, paused until its associated manuscript is submitted; a journal decision,
    not a technical blocker.
 3. **medsim submits.** Blocked only on medrobust.
@@ -259,6 +262,7 @@ See [BRANCHING-STRATEGY.md](../specs/BRANCHING-STRATEGY.md) for:
 | 2025-12-17 | Updated to reflect medfit completion (3 months ahead!) | DT |
 | 2026-05-09 | Mid-Phase-2 update: ecosystem hardening (branch protection, CI alignment, dependency model fixes); 3 open PRs; medfit CRAN readiness assessed | DT (with Claude) |
 | 2026-11-17 | Refresh: Phase 2 to 4 replaced by milestone gates; mediationverse 0.2.0 to 0.4.0 recorded; 0.5.0 as candidates; versions deferred to the manifest | DT |
+| 2026-12-16 | Milestone gate 1 (probmed): Remotes dropped, core release shipped via ADR-003/004, CRAN still unauthorized and holds uncleared | DT (with Claude) |
 
 ---
 
