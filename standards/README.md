@@ -32,6 +32,7 @@ This is the **Standards Hub** — one tier of the three-tier project management 
 | [**adhd/**](adhd/) | ADHD-friendly templates and recovery guides |
 | [**code/**](code/) | Style guides (R, Python, ZSH) |
 | [**documentation/**](documentation/) | Website design, MkDocs standards |
+| [**site/**](site/) | MediationVerse pkgdown Yazd branding, scientific documentation and QA (draft for review) |
 | [**project/**](project/) | Project structure, PM system, coordination |
 | [**workflow/**](workflow/) | Git workflow, releases, reviews |
 
