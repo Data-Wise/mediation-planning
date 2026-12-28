@@ -231,7 +231,7 @@ jobs:
 
 ## Website Standards
 
-The [Yazd site standard](../standards/site/README.md), [scientific documentation standard](../standards/site/DOCUMENTATION-STANDARD.md) and [QA and rollout plan](../standards/site/QA-AND-ROLLOUT.md) are the proposed consolidated written standards for MediationVerse pkgdown sites. rforge's existing `yazd-standard v1` bundle and D1–D29 decisions remain authoritative pending review. Preserve all existing hex logos; no package-site change is authorized by this standards documentation alone. The former academic-blue/Litera recommendation is historical and must not be used to override the approved V1 SCSS.
+The [Yazd site standard](../standards/site/README.md), [scientific documentation standard](../standards/site/DOCUMENTATION-STANDARD.md) and [QA and rollout plan](../standards/site/QA-AND-ROLLOUT.md) consolidate the existing written V1 decisions and identify proposed documentation and rollout requirements for MediationVerse pkgdown sites. rforge's existing `yazd-standard v1` bundle and D1–D29 decisions remain authoritative; new requirements do not become automated checks or package adoption instructions without separate approval. Preserve all existing hex logos; no package-site change is authorized by this standards documentation alone. The former academic-blue/Litera recommendation is historical and must not be used to override the approved V1 SCSS.
 
 <details>
 <summary>Historical 2025 website guidance (not current adoption instructions)</summary>
