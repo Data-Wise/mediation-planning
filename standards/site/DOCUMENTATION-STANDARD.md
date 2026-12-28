@@ -2,7 +2,7 @@
 
 > **TL;DR:** Lead with a runnable example. Let readers choose the statistical task, then document the estimand, assumptions, estimator, inference and interpretation in that order.
 
-**Status:** Proposed package-content extension to [Yazd site standard V1](README.md), 2026-12-28; owner review required. No new rforge rules or package-code/API changes are authorized by this text.
+**Status:** Reviewed proposed package-content extension to [Yazd site standard V1](README.md), 2026-12-28; owner approval required before package rollout/enforcement. No new rforge rules or package-code/API changes are authorized by this text.
 
 ## Audience and reading paths
 
@@ -30,11 +30,11 @@ Use progressive disclosure: first a short answer, then a complete worked example
 | DOC-11 | Error handling | Show the actual symptom, likely cause and non-destructive remedy. Explain when results must not be interpreted. |
 | DOC-12 | Evidence and citations | Cite foundational papers using verified DOI/URL and distinguish what a referenced method establishes from package implementation details. Cite the installed package version in reproducibility instructions. |
 
-These are proposed human-review gates, not existing automated V1 checker results. Not every specialized package requires a separate file for every row: related content can share a page if it is discoverable, with an explicit "not applicable" rationale.
+These are proposed human-review gates, not existing automated V1 checker results. Reuse the existing rforge `docs:check` static signature/arity and export-coverage checks where relevant, `--release-docs` for version drift, and supervised `--run-examples` for supported root README transcripts. They do not verify causal identifiability, every S3/S4/S7 method, every vignette, or arbitrary rendered output. Treat incomplete, unverified and excluded coverage explicitly; check flagged examples against their source before classifying the finding. Not every specialized package requires a separate file for every row: related content can share a page if it is discoverable, with an explicit "not applicable" rationale.
 
 ## Scientific explanation template
 
-1. **Question and estimand.** Specify the target population, treatment, mediator, outcome, scale and conditioning/marginalization. For causal work, distinguish natural, interventional and controlled effects where relevant. In linear models, identify product-of-coefficients estimates and what they do and do not establish.
+1. **Question and estimand.** Specify the target population, treatment contrast, mediator, outcome, time ordering, scale and conditioning/marginalization. For causal work, distinguish natural, interventional and controlled effects where relevant. In linear models, identify product-of-coefficients estimates and what they do and do not establish.
 2. **Identification.** State assumptions beside the estimand: consistency, exchangeability, positivity/overlap, and the appropriate mediator–outcome/cross-world assumptions when necessary. Do not suggest regression adjustment alone establishes causal identification. Distinguish untestable assumptions from diagnostics.
 3. **Estimation.** State model/engine, likelihood or estimating equation, parameters, link, handling of missingness and uncertainty. Distinguish time-varying, clustered and latent-variable structures.
 4. **Inference.** State CI method, level, null, test targets, simulation/bootstrapping assumptions, convergence and warnings; distinguish identified-set bounds from sampling uncertainty.
@@ -43,7 +43,7 @@ These are proposed human-review gates, not existing automated V1 checker results
 
 ### Notation conventions
 
-Use uppercase random variables and lowercase observed values. Define treatment as X or A consistently within a page, mediator M, outcome Y, covariates C or Z. Use potential-outcome superscripts where applicable, e.g. $M^0$, $M^1$, $Y^{a,m}$, $Y^{a,M^{a^*}}$. Define any new symbol and distinguish random quantities from estimates (e.g. $\theta$ vs $\hat\theta$). For $P_{\mathrm{med}}$, specify the exact comparison, tie convention and null (0.5 for the documented superiority measure), including the coupling assumptions needed for the particular estimand. Do not use an illustrative causal graph to imply identification it does not support.
+Use uppercase random variables and lowercase observed values. Define treatment as X or A consistently within a page, mediator M, outcome Y, covariates C or Z. Use potential-outcome superscripts where applicable, e.g. $M^0$, $M^1$, $Y^{a,m}$, $Y^{a,M^{a^*}}$. Define any new symbol and distinguish random quantities from estimates (e.g. $\theta$ vs $\hat\theta$). For $P_{\mathrm{med}}$, specify the exact comparison, tie convention and null (0.5 for the documented superiority measure), including whether the compared potential outcomes have a specified joint distribution or are independent draws from different marginal distributions. For same-unit comparisons distinguish identification of the marginals from identification of the joint coupling. A neutral probability of 0.5 does not in general establish that the unit-level mediated effect is zero. Do not use an illustrative causal graph to imply identification it does not support.
 
 Equations and diagrams must have a text explanation; include alt text conveying substantive relationships. Check arrows against the intended DAG. A three-node chain illustrates a mediated path, not the assertion that all direct or confounding paths are absent in every model.
 
@@ -69,7 +69,7 @@ Do not use this table as a claim that any specific method has been implemented i
 - State installation options accurately: CRAN release, stable GitHub release, R-universe or dev. Do not conflate availability or claim binaries on every platform.
 - If examples cannot run (missing dependencies, time budget, network), report **not run/incomplete** with reason, not success.
 - A "known limitation" must identify the affected version or behavior and link to relevant source evidence. Do not invent or silently erase existing caveats.
-- Maintain docs sources (README.qmd/Rmd, roxygen, vignettes); rebuild generated README/Rd/site output when the source changes, using each repository's established workflow.
+- Never use the supervised README replay as a security sandbox; run trusted code only in the approved environment and record what was actually exercised. Maintain docs sources (README.qmd/Rmd, roxygen, vignettes); rebuild generated README/Rd/site output when the source changes, using each repository's established workflow.
 
 ## Review template
 
