@@ -1,5 +1,7 @@
 # Website Design Guide (MkDocs)
 
+> **Scope:** This is generic MkDocs guidance. For MediationVerse R-package pkgdown sites, see the [Yazd site standard](../site/README.md) (reviewed V1 baseline; rollout proposals remain subject to owner approval); it consolidates the recorded rforge V1 decisions. Do not copy the MkDocs theme configuration into pkgdown.
+
 > **TL;DR:** Minimalist, clean documentation sites with ADHD-friendly features. Material theme, dark mode, and clear visual hierarchy.
 
 **Last Updated:** 2025-12-19
